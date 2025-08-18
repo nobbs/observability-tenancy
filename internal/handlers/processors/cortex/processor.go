@@ -172,7 +172,7 @@ func processTimeseries(h *handler.Handler, ts *prompb.TimeSeries) (tenant string
 	for i, l := range ts.Labels {
 		for _, configuredLabel := range h.Config.Tenant.Labels {
 			if l.Name == configuredLabel {
-				h.Log.Info("found", "label", configuredLabel, "value", l.Value)
+				// h.Log.Info("found", "label", configuredLabel, "value", l.Value)
 
 				namespace = l.Value
 				idx = i

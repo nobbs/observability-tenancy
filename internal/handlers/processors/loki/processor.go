@@ -159,7 +159,7 @@ func createTenantRequests(h *handler.Handler, req *logproto.PushRequest) (r map[
 func processStreamRequest(processor *handler.Handler, stream *logproto.Stream) (tenant string, err error) {
 	var (
 		namespace string
-		idx       int
+		// idx       int
 	)
 
 	processor.Log.V(6).Info("processing", "stream", stream)
@@ -170,13 +170,13 @@ func processStreamRequest(processor *handler.Handler, stream *logproto.Stream) (
 		return "", err
 	}
 
-	for i, l := range streamLabels {
+	for _, l := range streamLabels {
 		for _, configuredLabel := range processor.Config.Tenant.Labels {
 			if l.Name == configuredLabel {
 				namespace = streamLabels.Get(configuredLabel)
-				idx = i
 
-				processor.Log.Info("found", "label", configuredLabel, "value", namespace, "index", idx)
+				// idx = i
+				// processor.Log.Info("found", "label", configuredLabel, "value", namespace, "index", idx)
 
 				break
 			}
